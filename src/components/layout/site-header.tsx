@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -12,29 +12,9 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { hrefOrPlaceholder } from "@/config/prototype";
+import { MainNavDesktop } from "@/components/layout/main-nav";
 import { mainNavItems } from "@/content/navigation";
 import { cn } from "@/lib/utils";
-
-function NavMenuButton({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      className={cn(
-        "inline-flex items-center gap-2 rounded-lg p-2 text-left text-sm font-semibold text-white hover:bg-white/10",
-        className,
-      )}
-    >
-      {children}
-      <ChevronDown className="h-3 w-3 shrink-0 opacity-90" aria-hidden />
-    </button>
-  );
-}
 
 export function SiteHeader({ overlay = true }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -59,23 +39,7 @@ export function SiteHeader({ overlay = true }: { overlay?: boolean }) {
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Principal">
-          {mainNavItems.map((item) => (
-            <Link key={item.href} href={item.href} className="shrink-0">
-              <NavMenuButton>
-                {item.labelLines ? (
-                  <span className="leading-5">
-                    {item.labelLines[0]}
-                    <br />
-                    {item.labelLines[1]}
-                  </span>
-                ) : (
-                  item.label
-                )}
-              </NavMenuButton>
-            </Link>
-          ))}
-        </nav>
+        <MainNavDesktop items={mainNavItems} />
 
         <div className="hidden items-center gap-3 lg:flex">
           <Button

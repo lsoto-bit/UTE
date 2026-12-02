@@ -126,8 +126,3 @@ export const vidaUniversitariaMobile: SpotlightCard[] = [
     image: "/images/home/news-3.jpg",
   },
 ];
-
-export const heroHeadline = {
-  line1: "Universidad con compromiso social",
-  line2: "y de futuro",
-};
