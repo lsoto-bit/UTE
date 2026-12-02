@@ -11,6 +11,7 @@ import {
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { hrefOrPlaceholder } from "@/config/prototype";
 import { mainNavItems } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
@@ -83,13 +84,13 @@ export function SiteHeader({ overlay = true }: { overlay?: boolean }) {
             size="lg"
             className="font-semibold text-[#1b3918]"
           >
-            <Link href="/admision">Admisión</Link>
+            <Link href={hrefOrPlaceholder("/admision")}>Admisión</Link>
           </Button>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
           <Button asChild variant="brand" size="sm" className="font-semibold text-[#1b3918]">
-            <Link href="/admision">Admisión</Link>
+            <Link href={hrefOrPlaceholder("/admision")}>Admisión</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

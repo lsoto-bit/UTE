@@ -1,107 +1,104 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef, useState } from "react";
 
+import { NewsCard } from "@/components/cards/news-card";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { hrefOrPlaceholder } from "@/config/prototype";
 import { newsItems } from "@/content/home";
+import { cn } from "@/lib/utils";
+
+const DOTS = 5;
 
 export function NewsSection() {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const [dot, setDot] = useState(0);
 
   const scroll = (direction: -1 | 1) => {
     const node = scrollerRef.current;
     if (!node) return;
-    const amount = direction * (node.clientWidth * 0.85);
-    node.scrollBy({ left: amount, behavior: "smooth" });
+    const card = node.querySelector("article");
+    const step = card ? card.clientWidth + 24 : node.clientWidth * 0.9;
+    node.scrollBy({ left: direction * step, behavior: "smooth" });
+    setDot((d) =>
+      Math.max(0, Math.min(DOTS - 1, d + (direction > 0 ? 1 : -1))),
+    );
   };
 
   return (
-    <section className="py-10 lg:py-16">
+    <section className="bg-[#f8f4ef] py-10 lg:py-16">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-[52px]">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-heading text-3xl font-semibold lg:text-[40px]">
-            Noticias
-          </h2>
-          <Button variant="link" className="hidden lg:inline-flex" asChild>
-            <Link href="/noticias">Ver todas</Link>
-          </Button>
-        </div>
+        <h2 className="font-heading text-3xl font-semibold text-foreground lg:text-[40px] lg:leading-[52px]">
+          Noticias
+        </h2>
 
-        <div className="relative mt-6 hidden lg:block">
-          <div className="absolute -top-2 right-0 z-10 flex gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => scroll(-1)}
-              aria-label="Anterior"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => scroll(1)}
-              aria-label="Siguiente"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </div>
+        <div className="relative mt-8 hidden lg:block">
           <div
             ref={scrollerRef}
-            className="flex gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-6 overflow-x-auto pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {newsItems.map((item) => (
-              <NewsCard
-                key={item.href}
-                {...item}
-                className="min-w-[360px] flex-1"
-              />
+              <NewsCard key={item.href} {...item} />
             ))}
+          </div>
+          <div className="flex items-center justify-between gap-4 border-t border-border/60 pt-4">
+            <div className="flex items-center gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="rounded-full"
+                onClick={() => scroll(-1)}
+                aria-label="Noticias anteriores"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="rounded-full"
+                onClick={() => scroll(1)}
+                aria-label="Noticias siguientes"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: DOTS }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={cn(
+                      "h-1.5 rounded-full transition-all",
+                      i === dot ? "w-6 bg-primary" : "w-4 bg-muted-foreground/30",
+                    )}
+                    aria-hidden
+                  />
+                ))}
+              </div>
+            </div>
+            <Button variant="link" className="gap-1 text-primary" asChild>
+              <Link href={hrefOrPlaceholder("/noticias")}>
+                Ver todas las noticias
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
 
-        <div className="mt-5 space-y-4 lg:hidden">
+        <div className="mt-6 space-y-6 lg:hidden">
           {newsItems.map((item) => (
-            <NewsCard key={item.href} {...item} />
+            <NewsCard key={item.href} {...item} className="w-full max-w-none" />
           ))}
-          <Button variant="link" className="px-0" asChild>
-            <Link href="/noticias">Ver todas las noticias</Link>
+          <Button variant="link" className="gap-1 px-0 text-primary" asChild>
+            <Link href={hrefOrPlaceholder("/noticias")}>
+              Ver todas las noticias
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </Button>
         </div>
       </div>
     </section>
-  );
-}
-
-function NewsCard({
-  title,
-  excerpt,
-  date,
-  href,
-  className,
-}: (typeof newsItems)[number] & { className?: string }) {
-  return (
-    <Card className={className}>
-      <CardContent className="p-0">
-        <Link href={href} className="block overflow-hidden rounded-lg">
-          <div
-            className="aspect-[16/9] bg-gradient-to-br from-primary/30 to-ute-navy/80"
-            aria-hidden
-          />
-          <div className="space-y-2 p-4">
-            <p className="text-xs font-semibold text-muted-foreground">{date}</p>
-            <h3 className="text-lg font-semibold leading-snug">{title}</h3>
-            <p className="line-clamp-2 text-sm text-muted-foreground">
-              {excerpt}
-            </p>
-          </div>
-        </Link>
-      </CardContent>
-    </Card>
   );
 }

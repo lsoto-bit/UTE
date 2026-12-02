@@ -1,4 +1,6 @@
 import Link from "next/link";
+
+import { hrefOrPlaceholder } from "@/config/prototype";
 import { ChevronDown, ExternalLink, Search, UserRound } from "lucide-react";
 
 export function SiteTopbar() {
@@ -15,7 +17,7 @@ export function SiteTopbar() {
         <span className="h-5 w-px bg-border" aria-hidden />
         <div className="flex flex-1 items-center">
           <Link
-            href="/buscar"
+            href={hrefOrPlaceholder("/buscar")}
             className="flex h-9 w-full max-w-xs items-center gap-2 rounded border border-foreground px-3 text-sm shadow-sm transition-colors hover:bg-muted/40"
           >
             <Search className="h-5 w-5 shrink-0" aria-hidden />
@@ -23,7 +25,7 @@ export function SiteTopbar() {
           </Link>
         </div>
         <Link
-          href="/biblioteca-cochrane"
+          href={hrefOrPlaceholder("/biblioteca-cochrane")}
           className="text-sm font-semibold text-foreground hover:text-primary"
         >
           Biblioteca Cochrane

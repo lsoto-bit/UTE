@@ -8,6 +8,9 @@ import {
   Microscope,
 } from "lucide-react";
 
+import { hrefOrPlaceholder } from "@/config/prototype";
+import type { NewsCardData } from "@/components/cards/news-card";
+
 export type ExploraCard = {
   title: string;
   description: string;
@@ -19,76 +22,71 @@ export const exploraCards: ExploraCard[] = [
   {
     title: "Carreras y Programas",
     description:
-      "Conoce la oferta académica de pregrado, posgrado y programas técnicos de la UTE.",
-    href: "/carreras-y-programas",
+      "Explora pregrado, posgrado y programas técnicos con modalidades presenciales y en línea.",
+    href: hrefOrPlaceholder("/carreras-y-programas"),
     icon: Landmark,
   },
   {
     title: "Admisión a la UTE",
     description:
-      "Requisitos, fechas y pasos para iniciar tu proceso de admisión.",
-    href: "/admision",
+      "Conoce requisitos, fechas y pasos para postular a la Universidad UTE.",
+    href: hrefOrPlaceholder("/admision"),
     icon: GraduationCap,
   },
   {
     title: "Campus y Sedes",
-    description: "Ubica cada sede y descubre los servicios en cada campus.",
-    href: "/campus-y-sedes",
+    description:
+      "Encuentra sedes, campus y servicios disponibles en cada ciudad.",
+    href: hrefOrPlaceholder("/campus-y-sedes"),
     icon: Building2,
   },
   {
     title: "Investigación UTE",
     description:
-      "Proyectos, grupos de investigación y oportunidades para docentes y estudiantes.",
-    href: "/investigacion",
+      "Grupos de investigación, proyectos y oportunidades para la comunidad universitaria.",
+    href: hrefOrPlaceholder("/investigacion"),
     icon: Microscope,
   },
   {
     title: "Internacionalización",
-    description: "Movilidad, convenios y experiencias internacionales.",
-    href: "/internacionalizacion",
+    description:
+      "Convenios, movilidad académica y experiencias internacionales.",
+    href: hrefOrPlaceholder("/internacionalizacion"),
     icon: Globe2,
   },
   {
     title: "Editorial Universitaria",
-    description: "Publicaciones, catálogo y servicios editoriales de la UTE.",
-    href: "/editorial",
+    description:
+      "Catálogo, publicaciones y servicios editoriales de la UTE.",
+    href: hrefOrPlaceholder("/editorial"),
     icon: BookOpen,
   },
 ];
 
-export type NewsItem = {
-  title: string;
-  excerpt: string;
-  date: string;
-  href: string;
-  image: string;
-};
-
-export const newsItems: NewsItem[] = [
+export const newsItems: NewsCardData[] = [
   {
-    title: "UTE fortalece investigación aplicada en salud",
-    excerpt:
-      "Nuevos convenios permiten ampliar laboratorios y prácticas en hospitales aliados.",
-    date: "12 nov 2026",
-    href: "/noticias/fortalece-investigacion",
-    image: "/images/news-1.jpg",
+    title:
+      "Asamblea Nacional condecora al Dr. Ricardo Hidalgo Ottolenghi, Canciller de la Universidad UTE",
+    date: "11/10/2026",
+    category: "Internacionalización",
+    href: hrefOrPlaceholder("/noticias/condecoracion-canciller"),
+    image: "/images/home/news-1.jpg",
   },
   {
-    title: "Inicio de clases período 2026-1",
-    excerpt:
-      "Calendario académico, inducción y servicios de bienestar para estudiantes nuevos.",
-    date: "3 nov 2026",
-    href: "/noticias/inicio-clases-2026",
-    image: "/images/news-2.jpg",
+    title:
+      "Tres maestrías de la Universidad UTE obtienen acreditación internacional por seis años",
+    date: "29/09/2026",
+    category: "Internacionalización",
+    href: hrefOrPlaceholder("/noticias/acreditacion-maestrias"),
+    image: "/images/home/news-2.jpg",
   },
   {
-    title: "Convocatoria becas de excelencia",
-    excerpt:
-      "Estudiantes destacados pueden postular hasta el 30 de noviembre.",
-    date: "28 oct 2026",
-    href: "/noticias/becas-excelencia",
-    image: "/images/news-3.jpg",
+    title:
+      "Convenio entre UTE y Corte Constitucional amplía oportunidades de formación para estudiantes de derecho",
+    date: "22/09/2026",
+    category: "Internacionalización",
+    href: hrefOrPlaceholder("/noticias/convenio-corte"),
+    image: "/images/home/news-3.jpg",
   },
 ];
 
@@ -106,15 +104,15 @@ export const vidaUniversitariaDesktop: SpotlightCard[] = [
     description:
       "Convocatoria para investigadores con grado de doctor (Ph. D.).",
     cta: "Ver convocatoria",
-    href: "/vida-universitaria/posdoctorado",
-    image: "/images/spotlight-posdoc.jpg",
+    href: hrefOrPlaceholder("/vida-universitaria/posdoctorado"),
+    image: "/images/home/news-1.jpg",
   },
   {
     title: "Curso de Inteligencia Artificial",
     description: "¡Comprender para aprender!",
     cta: "Más información",
-    href: "/vida-universitaria/curso-ia",
-    image: "/images/spotlight-ia.jpg",
+    href: hrefOrPlaceholder("/vida-universitaria/curso-ia"),
+    image: "/images/home/news-2.jpg",
   },
 ];
 
@@ -124,7 +122,12 @@ export const vidaUniversitariaMobile: SpotlightCard[] = [
     title: "Conoce los tipos de beca",
     description: "¡Últimos días!",
     cta: "Postular",
-    href: "/vida-universitaria/becas",
-    image: "/images/spotlight-becas.jpg",
+    href: hrefOrPlaceholder("/vida-universitaria/becas"),
+    image: "/images/home/news-3.jpg",
   },
 ];
+
+export const heroHeadline = {
+  line1: "Universidad con compromiso social",
+  line2: "y de futuro",
+};

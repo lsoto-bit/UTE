@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { hrefOrPlaceholder } from "@/config/prototype";
 import { footerColumns } from "@/content/navigation";
 
 export function SiteFooter() {
@@ -33,10 +34,16 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-sm text-white/70 md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} Universidad UTE</p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/politica-de-privacidad" className="hover:text-white">
+            <Link
+              href={hrefOrPlaceholder("/politica-de-privacidad")}
+              className="hover:text-white"
+            >
               Política de privacidad
             </Link>
-            <Link href="/transparencia" className="hover:text-white">
+            <Link
+              href={hrefOrPlaceholder("/transparencia")}
+              className="hover:text-white"
+            >
               Transparencia
             </Link>
           </div>

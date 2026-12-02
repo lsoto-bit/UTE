@@ -34,11 +34,15 @@ src/
   lib/utils.ts   # cn()
 ```
 
+## Alcance actual
+
+Solo la **Home** (`/`) con layout global; el resto de enlaces apuntan a `#proximamente` hasta las siguientes oleadas.
+
 ## Roadmap
 
-1. **Oleada 0** — tokens + primitivos (esta rama)
-2. **Oleada A** — layout (Topbar, Header, Footer, menú) + Home desktop/mobile
-3. Siguientes secciones del prototipo Figma
+1. **Oleada 0** — tokens + primitivos (`/design-system`)
+2. **Home** — fidelidad Figma desktop/mobile (en curso)
+3. Otras secciones del prototipo
 
 ## Fuentes
 
