@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Button } from "@/components/ui/button";
 import { hrefOrPlaceholder } from "@/config/prototype";
-import { HERO_SLIDE_COUNT, heroSlides } from "@/content/hero";
+import { heroSlides } from "@/content/hero";
 import { cn } from "@/lib/utils";
 
 export function HeroSection() {
@@ -36,7 +36,17 @@ export function HeroSection() {
   const prev = () => setActiveSlide((i) => (i === 0 ? slideCount - 1 : i - 1));
   const next = () => setActiveSlide((i) => (i === slideCount - 1 ? 0 : i + 1));
 
-  const dotIndex = Math.min(activeSlide, HERO_SLIDE_COUNT - 1);
+  const renderCta = () => {
+    if (!slide.cta) return null;
+    return (
+      <Button asChild variant="default" size="lg" className="mt-2 w-fit gap-2">
+        <Link href={hrefOrPlaceholder(slide.cta.href)}>
+          {slide.cta.label}
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </Button>
+    );
+  };
 
   return (
     <section className="relative overflow-hidden bg-ute-navy text-white">
@@ -70,22 +80,15 @@ export function HeroSection() {
                 ) : null}
               </div>
             ) : null}
-            {slide.showAdmisionCta ? (
-              <Button asChild variant="default" size="lg" className="mt-2">
-                <Link href={hrefOrPlaceholder("/admision")}>
-                  Admisión
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-            ) : null}
+            {renderCta()}
           </div>
           <SliderControls
             className="mt-10 justify-end"
-            active={dotIndex}
-            total={HERO_SLIDE_COUNT}
+            active={activeSlide}
+            total={slideCount}
             onPrev={prev}
             onNext={next}
-            onSelect={(i) => setActiveSlide(Math.min(i, slideCount - 1))}
+            onSelect={setActiveSlide}
             onColor
           />
         </div>
@@ -115,20 +118,13 @@ export function HeroSection() {
               ) : null}
             </div>
           ) : null}
-          {slide.showAdmisionCta ? (
-            <Button asChild className="w-fit gap-2" size="lg">
-              <Link href={hrefOrPlaceholder("/admision")}>
-                Admisión
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          ) : null}
+          {renderCta()}
           <SliderControls
-            active={dotIndex}
-            total={HERO_SLIDE_COUNT}
+            active={activeSlide}
+            total={slideCount}
             onPrev={prev}
             onNext={next}
-            onSelect={(i) => setActiveSlide(Math.min(i, slideCount - 1))}
+            onSelect={setActiveSlide}
             onColor
           />
         </div>

@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { hrefOrPlaceholder } from "@/config/prototype";
 import { MainNavDesktop } from "@/components/layout/main-nav";
+import { carrerasMegaMenu } from "@/content/mega-menu";
 import { mainNavItems } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
@@ -70,14 +71,36 @@ export function SiteHeader({ overlay = true }: { overlay?: boolean }) {
             <SheetContent side="right" className="overflow-y-auto">
               <div className="mt-8 flex flex-col gap-1">
                 {mainNavItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-lg px-2 py-3 text-base font-semibold hover:bg-muted"
-                  >
-                    {item.label}
-                  </Link>
+                  <div key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-2 py-3 text-base font-semibold hover:bg-muted"
+                    >
+                      {item.label}
+                    </Link>
+                    {item.label === "Carreras y Programas" ? (
+                      <div className="mb-2 ml-3 flex flex-col border-l border-border pl-3">
+                        <Link
+                          href={carrerasMegaMenu.mainPage.href}
+                          onClick={() => setOpen(false)}
+                          className="rounded-lg px-2 py-2 text-sm font-medium text-primary hover:bg-muted"
+                        >
+                          {carrerasMegaMenu.mainPage.label}
+                        </Link>
+                        {carrerasMegaMenu.sidebarLinks.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setOpen(false)}
+                            className="rounded-lg px-2 py-2 text-sm hover:bg-muted"
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
                 ))}
                 <Link
                   href="/buscar"

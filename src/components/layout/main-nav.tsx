@@ -2,53 +2,85 @@
 
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { hrefOrPlaceholder } from "@/config/prototype";
+import { MegaMenuPanel } from "@/components/layout/mega-menu-panel";
+import { megaMenuByNavLabel } from "@/content/mega-menu";
 import type { NavItem } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
-const carrerasMenu = [
-  { label: "Pregrado", href: hrefOrPlaceholder("/carreras-y-programas/pregrado") },
-  { label: "Posgrado", href: hrefOrPlaceholder("/carreras-y-programas/posgrado") },
-  { label: "Educación continua", href: hrefOrPlaceholder("/carreras-y-programas/continua") },
-];
+function NavMegaMenu({ item }: { item: NavItem }) {
+  const config = megaMenuByNavLabel[item.label];
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, []);
+
+  const scheduleClose = useCallback(() => {
+    clearCloseTimer();
+    closeTimer.current = setTimeout(() => setOpen(false), 120);
+  }, [clearCloseTimer]);
+
+  const openMenu = useCallback(() => {
+    clearCloseTimer();
+    setOpen(true);
+  }, [clearCloseTimer]);
+
+  if (!config) return null;
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={openMenu}
+      onMouseLeave={scheduleClose}
+      onFocus={openMenu}
+      onBlur={scheduleClose}
+    >
+      <button
+        type="button"
+        className={cn(
+          "inline-flex items-center gap-2 rounded-lg p-2 text-left text-sm font-semibold text-white outline-none hover:bg-white/10",
+          open && "bg-white/10",
+        )}
+        aria-expanded={open}
+        aria-haspopup="true"
+      >
+        {item.labelLines ? (
+          <span className="leading-5">
+            {item.labelLines[0]}
+            <br />
+            {item.labelLines[1]}
+          </span>
+        ) : (
+          item.label
+        )}
+        <ChevronDown
+          className={cn("h-3 w-3 shrink-0 transition-transform", open && "rotate-180")}
+          aria-hidden
+        />
+      </button>
+      {open ? (
+        <div
+          className="absolute left-0 top-full z-50 pt-3"
+          onMouseEnter={openMenu}
+          onMouseLeave={scheduleClose}
+        >
+          <div className="h-0 w-0 border-x-8 border-b-8 border-x-transparent border-b-background" />
+          <MegaMenuPanel config={config} />
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 function NavItemButton({ item }: { item: NavItem }) {
-  if (item.label.startsWith("Carreras")) {
-    return (
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          className="inline-flex items-center gap-2 rounded-lg p-2 text-left text-sm font-semibold text-white outline-none hover:bg-white/10 data-[state=open]:bg-white/10"
-        >
-          {item.labelLines ? (
-            <span className="leading-5">
-              {item.labelLines[0]}
-              <br />
-              {item.labelLines[1]}
-            </span>
-          ) : (
-            item.label
-          )}
-          <ChevronDown className="h-3 w-3 shrink-0" aria-hidden />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="start"
-          className="min-w-[220px] border-border bg-background text-foreground"
-        >
-          {carrerasMenu.map((link) => (
-            <DropdownMenuItem key={link.href} asChild>
-              <Link href={link.href}>{link.label}</Link>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-    );
+  if (megaMenuByNavLabel[item.label]) {
+    return <NavMegaMenu item={item} />;
   }
 
   return (
