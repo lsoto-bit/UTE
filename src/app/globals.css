@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  /* UTE core palette (Figma tokens) */
+  --ute-blue-500: #1a63b8;
+  --ute-blue-600: #0a57ad;
+  --ute-blue-900: #052c58;
+  --ute-green-500: #5cbe4f;
+  --ute-green-600: #47a03c;
+  --ute-green-700: #397f31;
+  --ute-amber-500: #f5a524;
+  --ute-gray-200: #d2d2d4;
+  --ute-gray-500: #6d6e71;
+  --ute-gray-50: #f4f4f5;
+
+  --background: #ffffff;
+  --foreground: #262626;
+  --card: #ffffff;
+  --card-foreground: #262626;
+  --popover: #ffffff;
+  --popover-foreground: #262626;
+  --primary: var(--ute-blue-500);
+  --primary-foreground: #ffffff;
+  --secondary: var(--ute-amber-500);
+  --secondary-foreground: #432a09;
+  --brand: var(--ute-green-500);
+  --brand-foreground: #ffffff;
+  --brand-foreground-on-muted: #1b3918;
+  --info: #035bbf;
+  --info-foreground: #ffffff;
+  --muted: var(--ute-gray-50);
+  --muted-foreground: var(--ute-gray-500);
+  --accent: #75c968;
+  --accent-foreground: #1b3918;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: var(--ute-gray-200);
+  --input: var(--ute-gray-500);
+  --ring: var(--ute-blue-500);
+  --success-muted: #ecfdf5;
+  --success-muted-foreground: #064e3b;
+  --info-muted: #eff6ff;
+  --info-muted-foreground: #1e3a8a;
+  --ute-navy: var(--ute-blue-900);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-button: 9999px;
+  --radius: var(--radius-md);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-foreground-on-muted: var(--brand-foreground-on-muted);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success-muted: var(--success-muted);
+  --color-success-muted-foreground: var(--success-muted-foreground);
+  --color-info-muted: var(--info-muted);
+  --color-info-muted-foreground: var(--info-muted-foreground);
+  --color-ute-navy: var(--ute-navy);
+  --font-sans: var(--font-ute-sans);
+  --font-heading: var(--font-ute-heading);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-button: var(--radius-button);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ute-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-ute-heading), system-ui, sans-serif;
+}
