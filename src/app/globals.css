@@ -99,6 +99,7 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+.font-heading {
   font-family: var(--font-ute-heading), system-ui, sans-serif;
 }

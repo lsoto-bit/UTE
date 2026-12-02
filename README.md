@@ -20,7 +20,10 @@ npm install
 npm run dev
 ```
 
-La app corre en [http://localhost:3847](http://localhost:3847). La ruta `/` muestra la página de referencia de **Oleada 0** (primitivos del design system).
+La app corre en [http://localhost:3847](http://localhost:3847).
+
+- `/` — Home responsive (Oleada A)
+- `/design-system` — primitivos shadcn + tokens UTE (Oleada 0)
 
 ## Estructura (inicial)
 
